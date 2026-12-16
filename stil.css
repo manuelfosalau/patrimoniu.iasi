@@ -287,6 +287,62 @@ input[type=checkbox]{accent-color:var(--cerneala);width:13px;height:13px;cursor:
 
 .gol{padding:46px 14px;text-align:center;color:var(--cerneala-3);font-size:13.5px}
 
+/* ---------- pagina de date ---------- */
+body.pagina-text{height:auto;min-height:100%}
+nav.navigare-text{
+  position:sticky;top:0;z-index:10;background:var(--panou);
+  padding:0 26px;border-bottom:1px solid var(--linie);
+}
+.pagina-lata{max-width:76ch}
+.pagina .intro{font-size:17px;color:var(--cerneala-2);margin-bottom:34px}
+
+.set-date{
+  background:var(--panou);border:1px solid var(--linie);
+  padding:22px 24px 20px;margin:0 0 18px;
+}
+.set-date h2{font-size:21px;margin:0 0 7px}
+.set-date > p{margin:0 0 16px;font-size:14.5px;color:var(--cerneala-2)}
+
+.set-date .meta{
+  margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;
+  font-size:13px;padding-bottom:16px;border-bottom:1px solid var(--linie);
+}
+.set-date .meta dt{color:var(--cerneala-3)}
+.set-date .meta dd{margin:0;color:var(--cerneala-2)}
+
+.fisiere{display:grid;gap:8px}
+.fisier{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:14px;
+  padding:11px 14px;border:1px solid var(--linie-tare);text-decoration:none;
+  color:var(--cerneala);transition:border-color .13s ease, background .13s ease;
+}
+.fisier:hover{border-color:var(--cerneala);background:var(--hartie)}
+.fisier .format{font:600 14.5px var(--serif)}
+.fisier .despre{font-size:12.5px;color:var(--cerneala-3)}
+.fisier .marime{
+  font-size:12.5px;color:var(--cerneala-2);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.fisier.lipsa{
+  border-style:dashed;border-color:var(--linie);color:var(--cerneala-3);
+  cursor:default;pointer-events:none;
+}
+.fisier.lipsa .format{font-weight:500}
+
+.citare{
+  margin:16px 0 0;padding-top:14px;border-top:1px solid var(--linie);
+  font-size:12.5px;color:var(--cerneala-2);line-height:1.5;
+}
+.citare span{display:block;color:var(--cerneala-3);margin-bottom:3px}
+
+@media (max-width:860px){
+  nav.navigare-text{padding:0 16px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  nav.navigare-text::-webkit-scrollbar{display:none}
+  nav.navigare-text a{white-space:nowrap}
+  .set-date{padding:16px 16px 15px;margin-left:-4px;margin-right:-4px}
+  .fisier{grid-template-columns:auto auto;gap:4px 12px}
+  .fisier .despre{grid-column:1 / -1;order:3}
+}
+
 /* ---------- pagini de text ---------- */
 .pagina{max-width:64ch;margin:0 auto;padding:60px 26px 90px}
 .pagina h1{font-size:32px;margin-bottom:12px;line-height:1.14}

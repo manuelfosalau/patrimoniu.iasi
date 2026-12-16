@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Date spațiale pentru descărcare · județul Iași</title>
+<meta name="description" content="Seturile de date spațiale realizate pentru strategia de turism a județului Iași, disponibile pentru descărcare în format shapefile, GeoJSON și CSV.">
+<link rel="canonical" href="https://manuelfosalau.github.io/patrimoniu.iasi/date.html">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="Atlasul patrimoniului județului Iași">
+<meta property="og:title" content="Date spațiale pentru descărcare · județul Iași">
+<meta property="og:description" content="Seturile de date realizate pentru strategia de turism a județului Iași, în shapefile, GeoJSON și CSV.">
+<meta property="og:url" content="https://manuelfosalau.github.io/patrimoniu.iasi/date.html">
+<meta property="og:image" content="https://manuelfosalau.github.io/patrimoniu.iasi/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F2F3F0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="stil.css?v=12">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "name": "Date spațiale pentru strategia de turism a județului Iași",
+  "url": "https://manuelfosalau.github.io/patrimoniu.iasi/date.html",
+  "inLanguage": "ro",
+  "description": "Seturile de date spațiale realizate pentru strategia de turism a județului Iași, în format shapefile, GeoJSON și CSV.",
+  "spatialCoverage": { "@type": "Place", "name": "Județul Iași, România" }
+}
+</script>
+</head>
+<body class="pagina-text">
+
+<nav class="navigare navigare-text" aria-label="Secțiuni">
+  <a href="index.html">Hartă</a>
+  <a href="evenimente.html">Calendar</a>
+  <a href="cazare.html">Cazare</a>
+  <a href="date.html" aria-current="page">Date</a>
+  <a href="despre.html">Despre</a>
+</nav>
+
+<article class="pagina pagina-lata">
+
+  <h1>Date spațiale</h1>
+  <p class="intro">Seturile de date realizate în cadrul strategiei de turism a județului Iași,
+     pregătite pentru a fi deschise direct în QGIS, ArcGIS, R sau Python.</p>
+
+  <div id="catalog"></div>
+
+  <h2>Formatele</h2>
+  <p><strong>Shapefile</strong> vine ca arhivă <code>.zip</code>, pentru că un shapefile nu e
+     un fișier, ci un set: geometria, indexul, tabelul de atribute și proiecția. Dezarhivează
+     întreg folderul înainte de a-l deschide, altfel programul nu găsește fișierele însoțitoare.
+     Atenție la o limitare a formatului: numele câmpurilor sunt tăiate la zece caractere.</p>
+  <p><strong>GeoJSON</strong> e un singur fișier text, fără limita de la numele câmpurilor,
+     și se deschide direct în orice program GIS modern. Pentru majoritatea utilizărilor
+     e varianta mai bună.</p>
+  <p><strong>CSV</strong> conține aceleași atribute, cu coordonatele în două coloane separate.
+     E util dacă lucrezi în Excel sau dacă vrei doar tabelul, fără partea spațială.</p>
+
+  <h2>Sistemul de coordonate</h2>
+  <p>Toate seturile sunt în <strong>EPSG:4326 (WGS 84)</strong>, în grade zecimale. Dacă ai
+     nevoie de ele în Stereografic 1970, reproiectează-le după descărcare: în QGIS prin
+     <em>Export &gt; Save Features As</em>, în ArcGIS prin unealta <em>Project</em>.</p>
+
+  <h2>Condiții de utilizare</h2>
+  <p>Datele pot fi folosite și redistribuite liber, inclusiv modificate, cu condiția citării
+     sursei. Formula de citare recomandată este indicată la fiecare set în parte.</p>
+  <p>Datele preluate din surse publice, precum Lista Monumentelor Istorice sau rețeaua
+     Natura 2000, rămân sub condițiile stabilite de deținătorii lor. Verificarea și
+     completarea coordonatelor au fost făcute în cadrul strategiei.</p>
+
+  <h2>Semnalarea unei erori</h2>
+  <p>Dacă găsești o poziție greșită, un obiectiv lipsă sau un atribut incorect, semnalează-l
+     echipei strategiei, menționând denumirea obiectivului și sursa informației corecte.
+     Datele sunt în curs de completare și fiecare corectură ajută.</p>
+
+  <footer>
+    <p>Realizat pentru strategia de turism a județului Iași.
+       <a href="despre.html">Despre proiect și contact</a>.</p>
+  </footer>
+</article>
+
+<script>
+/* ==========================================================================
+   CATALOGUL SETURILOR DE DATE
+   Aici adaugi un set nou. Fișierele propriu-zise stau în folderul descarcari/.
+   Pagina verifică singură dacă fiecare fișier există și îi află mărimea,
+   deci nu trebuie să scrii nimic despre asta.
+   ========================================================================== */
+
+const SETURI = [
+  {
+    id: 'patrimoniu-puncte',
+    titlu: 'Puncte de patrimoniu',
+    descriere: 'Obiectivele de patrimoniu natural, material și imaterial din județul Iași, ' +
+               'cu categorie, subcategorie, localitate și descriere. Același set care ' +
+               'alimentează harta interactivă.',
+    actualizat: '2026-12-17',
+    entitati: null,            // completezi numărul când îl știi, ex. '412 puncte'
+    crs: 'EPSG:4326 (WGS 84)',
+    sursa: 'Lista Monumentelor Istorice, ANANP, Natura 2000, teren și documentare proprie',
+    citare: 'Foșalău, C.-M. (2026). Puncte de patrimoniu, județul Iași. ' +
+            'Strategia de turism a județului Iași.',
+    fisiere: [
+      { format:'Shapefile', cale:'descarcari/patrimoniu-puncte-shp.zip',
+        nota:'arhivă cu .shp, .shx, .dbf, .prj, .cpg' },
+      { format:'GeoJSON',   cale:'descarcari/patrimoniu-puncte.geojson',
+        nota:'recomandat' },
+      { format:'CSV',       cale:'descarcari/patrimoniu-puncte.csv',
+        nota:'coordonate în coloanele lat și lon' }
+    ]
+  }
+
+  // Următorul set se adaugă aici, după aceeași structură:
+  //
+  // ,{
+  //   id: 'rezervatii',
+  //   titlu: 'Rezervații naturale',
+  //   descriere: '…',
+  //   actualizat: '2026-12-17',
+  //   entitati: null,
+  //   crs: 'EPSG:4326 (WGS 84)',
+  //   sursa: '…',
+  //   citare: '…',
+  //   fisiere: [
+  //     { format:'Shapefile', cale:'descarcari/rezervatii-shp.zip' },
+  //     { format:'GeoJSON',   cale:'descarcari/rezervatii.geojson' }
+  //   ]
+  // }
+];
+
+
+/* ---------- utilitare ---------- */
+
+function esc(t){
+  return (t || '').toString()
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function marime(octeti){
+  if (!isFinite(octeti) || octeti <= 0) return '';
+  if (octeti < 1024) return octeti + ' B';
+  if (octeti < 1048576) return (octeti / 1024).toFixed(0) + ' KB';
+  return (octeti / 1048576).toFixed(octeti < 10485760 ? 1 : 0) + ' MB';
+}
+
+function dataRo(iso){
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('ro-RO', { day:'numeric', month:'long', year:'numeric' });
+}
+
+
+/* ---------- desenarea catalogului ---------- */
+
+function deseneaza(){
+  document.getElementById('catalog').innerHTML = SETURI.map(set => {
+    const detalii = [];
+    if (set.entitati)   detalii.push(`<dt>Entități</dt><dd>${esc(set.entitati)}</dd>`);
+    detalii.push(`<dt>Proiecție</dt><dd>${esc(set.crs)}</dd>`);
+    if (set.sursa)      detalii.push(`<dt>Surse</dt><dd>${esc(set.sursa)}</dd>`);
+    if (set.actualizat) detalii.push(`<dt>Actualizat</dt><dd>${esc(dataRo(set.actualizat))}</dd>`);
+
+    const fisiere = set.fisiere.map((f, i) => `
+      <a class="fisier" href="${esc(f.cale)}" download data-cale="${esc(f.cale)}"
+         id="${esc(set.id)}-${i}">
+        <span class="format">${esc(f.format)}</span>
+        <span class="despre">${f.nota ? esc(f.nota) : ''}</span>
+        <span class="marime" aria-live="polite">se verifică…</span>
+      </a>`).join('');
+
+    return `<section class="set-date">
+      <h2>${esc(set.titlu)}</h2>
+      <p>${esc(set.descriere)}</p>
+      <dl class="meta">${detalii.join('')}</dl>
+      <div class="fisiere">${fisiere}</div>
+      ${set.citare ? `<p class="citare"><span>Citare recomandată</span>${esc(set.citare)}</p>` : ''}
+    </section>`;
+  }).join('');
+}
+
+/* Verifică existența și mărimea fiecărui fișier, fără să îl descarce.
+   Un fișier absent e marcat ca indisponibil, nu lăsat ca link rupt. */
+async function verifica(){
+  for (const set of SETURI){
+    for (let i = 0; i < set.fisiere.length; i++){
+      const a = document.getElementById(`${set.id}-${i}`);
+      if (!a) continue;
+      const eticheta = a.querySelector('.marime');
+      try {
+        const r = await fetch(set.fisiere[i].cale, { method:'HEAD' });
+        if (!r.ok) throw new Error(r.status);
+        const n = parseInt(r.headers.get('content-length') || '0', 10);
+        eticheta.textContent = marime(n) || 'descarcă';
+      } catch (err){
+        a.classList.add('lipsa');
+        a.removeAttribute('href');
+        a.removeAttribute('download');
+        eticheta.textContent = 'în pregătire';
+      }
+    }
+  }
+}
+
+deseneaza();
+verifica();
+</script>
+</body>
+</html>
