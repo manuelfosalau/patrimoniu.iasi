@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Date spațiale pentru descărcare · județul Iași</title>
-<meta name="description" content="Seturile de date spațiale realizate pentru strategia de turism a județului Iași, disponibile pentru descărcare în format shapefile, GeoJSON și CSV.">
+<meta name="description" content="Seturile de date spațiale realizate pentru strategia de turism a județului Iași, disponibile pentru descărcare în format GeoJSON.">
 <link rel="canonical" href="https://manuelfosalau.github.io/patrimoniu.iasi/date.html">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ro_RO">
 <meta property="og:site_name" content="Atlasul patrimoniului județului Iași">
 <meta property="og:title" content="Date spațiale pentru descărcare · județul Iași">
-<meta property="og:description" content="Seturile de date realizate pentru strategia de turism a județului Iași, în shapefile, GeoJSON și CSV.">
+<meta property="og:description" content="Seturile de date realizate pentru strategia de turism a județului Iași, în format GeoJSON.">
 <meta property="og:url" content="https://manuelfosalau.github.io/patrimoniu.iasi/date.html">
 <meta property="og:image" content="https://manuelfosalau.github.io/patrimoniu.iasi/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
   "name": "Date spațiale pentru strategia de turism a județului Iași",
   "url": "https://manuelfosalau.github.io/patrimoniu.iasi/date.html",
   "inLanguage": "ro",
-  "description": "Seturile de date spațiale realizate pentru strategia de turism a județului Iași, în format shapefile, GeoJSON și CSV.",
+  "description": "Seturile de date spațiale realizate pentru strategia de turism a județului Iași, în format GeoJSON.",
   "spatialCoverage": { "@type": "Place", "name": "Județul Iași, România" }
 }
 </script>
@@ -57,16 +57,14 @@
 
   <div id="catalog"></div>
 
-  <h2>Formatele</h2>
-  <p><strong>Shapefile</strong> vine ca arhivă <code>.zip</code>, pentru că un shapefile nu e
-     un fișier, ci un set: geometria, indexul, tabelul de atribute și proiecția. Dezarhivează
-     întreg folderul înainte de a-l deschide, altfel programul nu găsește fișierele însoțitoare.
-     Atenție la o limitare a formatului: numele câmpurilor sunt tăiate la zece caractere.</p>
-  <p><strong>GeoJSON</strong> e un singur fișier text, fără limita de la numele câmpurilor,
-     și se deschide direct în orice program GIS modern. Pentru majoritatea utilizărilor
-     e varianta mai bună.</p>
-  <p><strong>CSV</strong> conține aceleași atribute, cu coordonatele în două coloane separate.
-     E util dacă lucrezi în Excel sau dacă vrei doar tabelul, fără partea spațială.</p>
+  <h2>Formatul</h2>
+  <p>Datele sunt publicate în <strong>GeoJSON</strong>, un singur fișier text care se deschide
+     direct în QGIS, ArcGIS, R și Python, fără dezarhivare și fără fișiere însoțitoare.
+     Spre deosebire de shapefile, păstrează numele complete ale câmpurilor și codificarea
+     diacriticelor.</p>
+  <p>În QGIS îl deschizi prin <em>Strat &gt; Adaugă strat vector</em> sau trăgându-l direct
+     în fereastră. În ArcGIS Pro, prin <em>Map &gt; Add Data</em>. Dacă ai nevoie de el ca
+     shapefile, îl exporți după deschidere, în programul tău.</p>
 
   <h2>Sistemul de coordonate</h2>
   <p>Toate seturile sunt în <strong>EPSG:4326 (WGS 84)</strong>, în grade zecimale. Dacă ai
@@ -110,15 +108,11 @@ const SETURI = [
     entitati: null,            // completezi numărul când îl știi, ex. '412 puncte'
     crs: 'EPSG:4326 (WGS 84)',
     sursa: 'Lista Monumentelor Istorice, ANANP, Natura 2000, teren și documentare proprie',
-    citare: 'Foșalău, C.-M. (2026). Puncte de patrimoniu, județul Iași. ' +
-            'Strategia de turism a județului Iași.',
+    citare: 'Asociația OMD Județul Iași (2026). Strategia de Dezvoltare și Marketing ' +
+            'Turistic a Județului Iași 2027–2036. Iași.',
     fisiere: [
-      { format:'Shapefile', cale:'descarcari/patrimoniu-puncte-shp.zip',
-        nota:'arhivă cu .shp, .shx, .dbf, .prj, .cpg' },
-      { format:'GeoJSON',   cale:'descarcari/patrimoniu-puncte.geojson',
-        nota:'recomandat' },
-      { format:'CSV',       cale:'descarcari/patrimoniu-puncte.csv',
-        nota:'coordonate în coloanele lat și lon' }
+      { format:'GeoJSON', cale:'descarcari/patrimoniu-puncte.geojson',
+        nota:'se deschide direct în QGIS, ArcGIS, R și Python' }
     ]
   }
 
@@ -134,8 +128,7 @@ const SETURI = [
   //   sursa: '…',
   //   citare: '…',
   //   fisiere: [
-  //     { format:'Shapefile', cale:'descarcari/rezervatii-shp.zip' },
-  //     { format:'GeoJSON',   cale:'descarcari/rezervatii.geojson' }
+  //     { format:'GeoJSON', cale:'descarcari/rezervatii.geojson' }
   //   ]
   // }
 ];
