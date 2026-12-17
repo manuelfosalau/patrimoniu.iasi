@@ -20,13 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F2F3F0">
+<meta name="theme-color" content="#3E5A66">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="stil.css?v=12">
+<link rel="stylesheet" href="stil.css?v=13">
 
 <script type="application/ld+json">
 {
@@ -47,23 +47,35 @@
 
 <a class="sari-la-continut" href="#harta">Sari la hartă</a>
 
-<div id="aplicatie">
-  <aside id="bara">
-    <header id="antet">
-      <h1>Atlasul patrimoniului județului Iași</h1>
-      <p>Instrument de lucru pentru strategia de turism</p>
-      <button id="buton-filtre" type="button" aria-controls="bara" aria-expanded="false">
-        <span class="text">Filtre</span>
-      </button>
-    </header>
-
-    <nav class="navigare" aria-label="Secțiuni">
+<header class="site-cap">
+  <div class="site-cap-bara">
+    <a class="marca" href="index.html">
+      <svg class="emblema" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.6" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><path d="M20 6 L22.9 17.1 L34 20 L22.9 22.9 L20 34 L17.1 22.9 L6 20 L17.1 17.1 Z" fill="currentColor"/></svg>
+      <span>
+        <span class="nume">Atlasul patrimoniului</span>
+        <span class="loc">Județul Iași</span>
+      </span>
+    </a>
+    <nav class="meniu" aria-label="Secțiuni">
       <a href="index.html" aria-current="page">Hartă</a>
       <a href="evenimente.html">Calendar</a>
       <a href="cazare.html">Cazare</a>
       <a href="date.html">Date</a>
       <a href="despre.html">Despre</a>
     </nav>
+  </div>
+</header>
+
+<div id="aplicatie">
+  <aside id="bara">
+    <header id="antet">
+      <h1>Harta patrimoniului</h1>
+      <p>Obiective pe categorii, în tot județul</p>
+      <button id="buton-filtre" type="button" aria-controls="bara" aria-expanded="false">
+        <span class="text">Filtre</span>
+      </button>
+    </header>
+
 
     <div id="unelte">
       <input id="cautare" type="search" placeholder="Caută după denumire sau comună" autocomplete="off" aria-label="Caută un obiectiv">
@@ -91,8 +103,8 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-<script src="config.js?v=12"></script>
-<script src="mobil.js?v=12" defer></script>
+<script src="config.js?v=13"></script>
+<script src="mobil.js?v=13" defer></script>
 <script>
 
 function mesaj(text, esteEroare){

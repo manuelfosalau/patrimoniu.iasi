@@ -1,237 +1,310 @@
 /* ==========================================================================
    Atlasul patrimoniului județului Iași
-   Interfață acromatică: hârtie rece, cerneală, linii subțiri.
-   Singura culoare din pagină o poartă cele patru categorii.
+   Identitate preluată din documentul strategiei: Libre Franklin + Source Serif 4,
+   tonuri prăfuite de bijuterie. Structură de portal instituțional: bandă de
+   antet cu marca și meniul, bandă de titlu, conținut pe fond cald.
    ========================================================================== */
 
 :root{
-  --hartie:#F2F3F0;
-  --panou:#FFFFFF;
-  --cerneala:#1B2320;
-  --cerneala-2:#4A544F;
-  --cerneala-3:#7C8781;
-  --linie:#DCDFD9;
-  --linie-tare:#BFC4BC;
-  --selectie:#1B2320;
-  --focus:#2B6B6F;
+  /* marca instituțională — albastru prăfuit din strategie, adâncit pentru contrast */
+  --brand:#3E5A66;
+  --brand-adanc:#2E444E;
+  --brand-pal:#E8EDEF;
 
-  --natural:#2C6E49;
-  --material:#9E2B25;
-  --imaterial:#6B3FA0;
-  --evenimente:#A8730A;
+  --hartie:#F4F2EE;
+  --panou:#FFFFFF;
+  --cerneala:#22282B;
+  --cerneala-2:#4E575B;
+  --cerneala-3:#828C90;
+  --linie:#E3DFD8;
+  --linie-tare:#CAC4B9;
+  --selectie:#3E5A66;
+  --focus:#4C6C7A;
+
+  /* cele cinci accente de capitol din document */
+  --teracota:#C1633C;
+  --ocru:#C79A3D;
+  --salvie:#5B7462;
+  --albastru:#4C6C7A;
+  --pruna:#7A5570;
 
   --lat-bara:336px;
-  --serif:"Spectral",Georgia,"Times New Roman",serif;
-  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --lat-continut:1180px;
+  --rotunjire:10px;
+  --umbra:0 1px 2px rgba(34,40,43,.05),0 6px 18px rgba(34,40,43,.07);
+
+  --sans:"Libre Franklin",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{
-  font:400 14.5px/1.55 var(--sans);
+  font:400 15px/1.6 var(--serif);
   color:var(--cerneala);background:var(--hartie);
+  display:flex;flex-direction:column;
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.005em}
+h1,h2,h3{font-family:var(--sans);font-weight:600;margin:0;letter-spacing:-.015em}
 
 .sari-la-continut{
   position:absolute;left:-9999px;top:0;z-index:3000;
-  background:var(--cerneala);color:#fff;padding:11px 18px;
+  background:var(--brand-adanc);color:#fff;padding:12px 20px;font-family:var(--sans);
 }
 .sari-la-continut:focus{left:0}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
-#aplicatie{display:grid;grid-template-columns:var(--lat-bara) 1fr;height:100%}
+/* ==========================================================================
+   Antetul sitului
+   ========================================================================== */
 
-/* ---------- panoul lateral ---------- */
+.site-cap{flex:none;background:var(--brand);color:#fff}
+
+.site-cap-bara{
+  display:flex;align-items:center;gap:24px;width:100%;
+  padding:0 24px;min-height:62px;
+}
+body.pagina-text .site-cap-bara{max-width:var(--lat-continut);margin:0 auto;padding:0 28px}
+
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;padding:10px 0}
+.marca .emblema{width:32px;height:32px;flex:none;color:#fff}
+.marca .nume{display:block;font:600 15.5px/1.15 var(--sans);letter-spacing:-.015em}
+.marca .loc{display:block;font:400 12px/1.4 var(--sans);color:rgba(255,255,255,.78);margin-top:1px}
+
+.meniu{display:flex;align-items:center;gap:3px;margin-left:auto}
+.meniu a{
+  padding:8px 15px;border-radius:999px;text-decoration:none;
+  font:500 14px var(--sans);color:rgba(255,255,255,.82);white-space:nowrap;
+  transition:background .14s ease,color .14s ease;
+}
+.meniu a:hover{background:rgba(255,255,255,.13);color:#fff}
+.meniu a[aria-current="page"]{background:#fff;color:var(--brand);font-weight:600}
+
+/* banda de titlu, pe paginile de conținut */
+.site-cap-titlu{max-width:var(--lat-continut);margin:0 auto;width:100%;padding:4px 28px 36px}
+.firul{font:400 13px var(--sans);color:rgba(255,255,255,.8);margin-bottom:16px}
+.firul a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.firul a:hover{color:#fff}
+.firul .sep{margin:0 9px;opacity:.55}
+.site-cap-titlu h1{font:700 40px/1.08 var(--sans);letter-spacing:-.025em;color:#fff}
+
+/* banda palidă de sub titlu */
+.banda-pal{background:var(--brand-pal);border-bottom:1px solid var(--linie);flex:none}
+.banda-pal .in{max-width:var(--lat-continut);margin:0 auto;padding:20px 28px;font-size:16px;color:var(--cerneala-2)}
+.banda-pal .in p{margin:0;max-width:72ch}
+
+/* subsolul sitului */
+.site-subsol{background:var(--brand-adanc);color:rgba(255,255,255,.74);margin-top:auto;flex:none}
+.site-subsol .in{
+  max-width:var(--lat-continut);margin:0 auto;padding:32px 28px 36px;
+  display:flex;flex-wrap:wrap;gap:24px 56px;font:400 13.5px/1.6 var(--sans);
+}
+.site-subsol section{min-width:180px}
+.site-subsol h2{font:600 13px var(--sans);color:#fff;margin:0 0 9px;letter-spacing:0}
+.site-subsol ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.site-subsol a{color:rgba(255,255,255,.84)}
+.site-subsol a:hover{color:#fff}
+.site-subsol .nota{flex:1;min-width:240px;max-width:44ch}
+
+/* ==========================================================================
+   Aplicațiile cu hartă și calendar
+   ========================================================================== */
+
+#aplicatie{flex:1;min-height:0;display:grid;grid-template-columns:var(--lat-bara) 1fr}
+
 #bara{
   background:var(--panou);display:flex;flex-direction:column;
   min-height:0;border-right:1px solid var(--linie-tare);
 }
 
-#antet{padding:22px 24px 16px}
-#antet h1{font-size:23px;line-height:1.18}
-#antet p{margin:7px 0 0;font-size:12.5px;color:var(--cerneala-3);line-height:1.4}
+#antet{padding:20px 24px 14px}
+#antet h1{font-size:21px;line-height:1.2}
+#antet p{margin:6px 0 0;font:400 13px/1.45 var(--serif);color:var(--cerneala-3)}
 
-nav.navigare{display:flex;flex-wrap:wrap;gap:0 18px;padding:0 24px;border-bottom:1px solid var(--linie)}
-nav.navigare a{
-  padding:9px 0 11px;text-decoration:none;font-size:13.5px;color:var(--cerneala-3);
-  border-bottom:2px solid transparent;margin-bottom:-1px;
-}
-nav.navigare a:hover{color:var(--cerneala)}
-nav.navigare a[aria-current="page"]{color:var(--cerneala);border-bottom-color:var(--cerneala);font-weight:500}
-
-#unelte{padding:16px 24px;border-bottom:1px solid var(--linie);display:grid;gap:9px}
+#unelte{padding:14px 24px 16px;border-bottom:1px solid var(--linie);display:grid;gap:10px}
 #cautare{
-  width:100%;padding:9px 0;border:0;border-bottom:1px solid var(--linie-tare);
-  background:none;color:var(--cerneala);font:400 14px var(--sans);
+  width:100%;padding:10px 16px;border:1px solid var(--linie-tare);border-radius:999px;
+  background:var(--panou);color:var(--cerneala);font:400 14px var(--sans);
 }
 #cautare::placeholder{color:var(--cerneala-3)}
-#cautare:focus{outline:0;border-bottom-color:var(--cerneala)}
+#cautare:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(62,90,102,.13)}
 
 .rand-unelte{display:flex;gap:7px}
 select,.buton{
-  flex:1;padding:7px 9px;font:400 12.5px var(--sans);
+  flex:1;padding:8px 12px;font:500 12.5px var(--sans);border-radius:999px;
   border:1px solid var(--linie-tare);background:var(--panou);color:var(--cerneala-2);cursor:pointer;
+  transition:border-color .14s ease,color .14s ease;
 }
-select:hover,.buton:hover{border-color:var(--cerneala-3);color:var(--cerneala)}
+select:hover,.buton:hover{border-color:var(--brand);color:var(--brand)}
 
 #filtre{flex:1;overflow-y:auto;padding:4px 24px 24px;min-height:0}
 
 .categorie{margin-top:18px}
 .cap-categorie{display:flex;align-items:baseline;gap:10px;cursor:pointer;user-select:none;padding:3px 0}
 .pastila{width:9px;height:9px;border-radius:50%;flex:none;align-self:center}
-.nume-categorie{
-  font-family:var(--serif);font-size:15px;font-weight:600;flex:1;line-height:1.3;
-}
-.numar{font-size:11.5px;color:var(--cerneala-3);font-variant-numeric:tabular-nums;flex:none}
+.nume-categorie{font:600 14.5px/1.3 var(--sans);flex:1;letter-spacing:-.01em}
+.numar{font:400 11.5px var(--sans);color:var(--cerneala-3);font-variant-numeric:tabular-nums;flex:none}
 .subcategorii{margin:5px 0 0 18px;padding-left:12px;border-left:1px solid var(--linie)}
 .subcategorie{
   display:flex;align-items:center;gap:9px;padding:4px 0;cursor:pointer;
-  font-size:13px;color:var(--cerneala-2);
+  font:400 13px var(--sans);color:var(--cerneala-2);
 }
 .subcategorie:hover{color:var(--cerneala)}
 .subcategorie span:first-of-type{flex:1}
-input[type=checkbox]{accent-color:var(--cerneala);width:13px;height:13px;cursor:pointer;flex:none;margin:0}
+input[type=checkbox]{accent-color:var(--brand);width:13px;height:13px;cursor:pointer;flex:none;margin:0}
+
+.cap-filtru{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0}
+.toate-niciuna{
+  border:0;background:none;padding:0;cursor:pointer;
+  font:500 12px var(--sans);color:var(--focus);white-space:nowrap;
+}
+.toate-niciuna:hover{text-decoration:underline}
 
 /* butoanele panoului de filtre, folosite doar pe telefon */
 #buton-filtre,#inchide-filtre{display:none}
 
 #subsol{
-  padding:13px 24px;border-top:1px solid var(--linie);font-size:11.5px;
-  color:var(--cerneala-3);display:flex;justify-content:space-between;gap:12px;
+  padding:12px 24px;border-top:1px solid var(--linie);
+  font:400 11.5px var(--sans);color:var(--cerneala-3);
+  display:flex;justify-content:space-between;gap:12px;
 }
-#subsol strong{color:var(--cerneala);font-weight:500;font-variant-numeric:tabular-nums}
+#subsol strong{color:var(--cerneala);font-weight:600;font-variant-numeric:tabular-nums}
 
 /* ---------- harta ---------- */
-#harta{height:100%;background:#E6E8E3;position:relative}
+#harta{height:100%;background:#E9E6E0;position:relative}
 
 .ancora-pin{background:none;border:0}
 .pin{
   display:block;width:16px;height:16px;border-radius:50%;
   background:var(--c);border:1.5px solid #fff;
-  box-shadow:0 0 0 1px rgba(20,28,24,.5);
+  box-shadow:0 0 0 1px rgba(34,40,43,.5);
 }
 .insigna{
   position:absolute;top:-8px;right:-10px;min-width:16px;height:16px;padding:0 4px;
-  border-radius:8px;background:var(--cerneala);color:#fff;border:1.5px solid #fff;
-  font:500 10px/13px var(--sans);text-align:center;font-variant-numeric:tabular-nums;
+  border-radius:8px;background:var(--brand-adanc);color:#fff;border:1.5px solid #fff;
+  font:600 10px/13px var(--sans);text-align:center;font-variant-numeric:tabular-nums;
 }
 
 /* etichete de localități, cu halou alb ca pe hărțile tipărite */
 .eticheta-oras{background:none;border:0;pointer-events:none}
 .eticheta-oras span{
-  display:block;font-family:var(--serif);font-size:13px;font-weight:500;
-  color:#2A332E;white-space:nowrap;padding-left:9px;line-height:1;
+  display:block;font:600 12.5px/1 var(--sans);letter-spacing:.01em;
+  color:#2A3134;white-space:nowrap;padding-left:9px;
   text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,1px 1px 0 #fff,-1px -1px 0 #fff;
 }
 .eticheta-oras span::before{
   content:"";position:absolute;left:0;top:2px;width:5px;height:5px;
-  background:#2A332E;border:1px solid #fff;
+  background:#2A3134;border:1px solid #fff;
 }
 
 .eticheta-uat{background:none;border:0;pointer-events:none}
 .eticheta-uat span{
-  display:block;font-family:var(--serif);font-size:14px;font-style:italic;
-  color:#2A332E;white-space:nowrap;text-align:center;line-height:1.25;
+  display:block;font:600 14px/1.25 var(--serif);font-style:italic;
+  color:#2A3134;white-space:nowrap;text-align:center;
   text-shadow:0 0 4px #fff,0 0 3px #fff,0 0 2px #fff;
 }
-.eticheta-uat small{display:block;font-family:var(--sans);font-size:10.5px;font-style:normal;color:#5C665F}
+.eticheta-uat small{display:block;font:400 10.5px var(--sans);font-style:normal;color:#616A6D}
 
 .contur-uat{cursor:pointer}
 
 #inapoi-judet{
   position:absolute;z-index:900;left:14px;top:14px;
-  padding:9px 15px;border:1px solid var(--linie-tare);background:var(--panou);
-  font:400 13px var(--sans);color:var(--cerneala);cursor:pointer;
-  box-shadow:0 1px 4px rgba(20,28,24,.14);
+  padding:9px 16px;border:1px solid var(--linie-tare);background:var(--panou);
+  border-radius:999px;font:500 13px var(--sans);color:var(--cerneala);cursor:pointer;
+  box-shadow:var(--umbra);
 }
-#inapoi-judet:hover{border-color:var(--cerneala-3)}
+#inapoi-judet:hover{border-color:var(--brand);color:var(--brand)}
 #inapoi-judet[hidden]{display:none}
 
 /* etichetele de lângă puncte, vizibile doar de la un zoom în sus */
 .leaflet-tooltip.eticheta-punct{
   background:none;border:0;box-shadow:none;padding:0;margin:0;
-  font:500 12.5px/1 var(--serif);color:#222A26;white-space:nowrap;
+  font:500 12.5px/1 var(--sans);color:#262D30;white-space:nowrap;
   text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,1px 1px 0 #fff,-1px -1px 0 #fff;
 }
 .leaflet-tooltip.eticheta-punct::before{display:none}
 .leaflet-container.fara-etichete .eticheta-punct{display:none}
 
 .leaflet-tooltip.eticheta-suprafata{
-  background:var(--panou);border:1px solid var(--linie-tare);box-shadow:none;
-  font:400 12.5px var(--sans);color:var(--cerneala);padding:4px 9px;border-radius:2px;
+  background:var(--panou);border:1px solid var(--linie-tare);box-shadow:var(--umbra);
+  font:400 12.5px var(--sans);color:var(--cerneala);padding:5px 10px;border-radius:6px;
 }
 .leaflet-tooltip.eticheta-suprafata::before{display:none}
 
 /* ---------- popup ---------- */
-.leaflet-popup-content-wrapper{border-radius:2px;box-shadow:0 6px 24px rgba(20,28,24,.2)}
-.leaflet-popup-content{margin:0;width:286px!important;font-family:var(--sans)}
+.leaflet-popup-content-wrapper{border-radius:var(--rotunjire);box-shadow:0 8px 28px rgba(34,40,43,.22)}
+.leaflet-popup-content{margin:0;width:290px!important;font-family:var(--serif)}
 .leaflet-popup-tip{box-shadow:none}
 
-.pop{padding:16px 18px 17px}
-.pop-eticheta{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--cerneala-3);margin-bottom:6px}
+.pop{padding:17px 19px 18px}
+.pop-eticheta{
+  display:inline-flex;align-items:center;gap:7px;margin-bottom:7px;
+  font:500 11.5px var(--sans);color:var(--cerneala-3);
+}
 .pop-eticheta i{width:8px;height:8px;border-radius:50%;background:var(--c);display:block;flex:none}
-.pop h3{font-size:18px;line-height:1.25;margin-bottom:4px}
-.pop-uat{font-size:12.5px;color:var(--cerneala-3);margin:0 0 11px}
-.pop p{margin:0 0 10px;font-size:13.5px;color:var(--cerneala-2);line-height:1.5}
-.pop img{width:100%;height:128px;object-fit:cover;margin-bottom:11px;display:block}
-.pop dl{margin:0;font-size:12.5px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;
-        padding-top:10px;border-top:1px solid var(--linie)}
+.pop h3{font-size:18.5px;line-height:1.22;margin-bottom:4px}
+.pop-uat{font:400 12.5px var(--sans);color:var(--cerneala-3);margin:0 0 11px}
+.pop p{margin:0 0 10px;font-size:14px;color:var(--cerneala-2);line-height:1.55}
+.pop img{width:100%;height:128px;object-fit:cover;border-radius:6px;margin-bottom:12px;display:block}
+.pop dl{
+  margin:0;font:400 12.5px var(--sans);display:grid;grid-template-columns:auto 1fr;gap:5px 12px;
+  padding-top:11px;border-top:1px solid var(--linie);
+}
 .pop dt{color:var(--cerneala-3)}
 .pop dd{margin:0;color:var(--cerneala-2)}
 .pop a{color:var(--focus)}
 
-.pop-cap{padding:15px 18px 10px;font-size:12px;color:var(--cerneala-3);border-bottom:1px solid var(--linie)}
+.pop-cap{padding:15px 19px 10px;font:500 12px var(--sans);color:var(--cerneala-3);border-bottom:1px solid var(--linie)}
 .pop-lista{list-style:none;margin:0;padding:6px 8px}
 .pop-lista button{
   width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;
-  padding:8px 10px;border:0;background:none;cursor:pointer;font:inherit;
+  padding:9px 11px;border:0;background:none;cursor:pointer;font:inherit;border-radius:6px;
 }
 .pop-lista button:hover{background:var(--hartie)}
 .pop-lista .pastila-mica{width:8px;height:8px;border-radius:50%;flex:none;margin-top:6px}
-.pop-lista strong{display:block;font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--cerneala);line-height:1.3}
-.pop-lista em{display:block;font-style:normal;font-size:11.5px;color:var(--cerneala-3);margin-top:2px}
+.pop-lista strong{display:block;font:600 14.5px/1.3 var(--sans);color:var(--cerneala)}
+.pop-lista em{display:block;font:400 11.5px var(--sans);font-style:normal;color:var(--cerneala-3);margin-top:2px}
 .pop-inapoi{
-  display:block;width:100%;text-align:left;padding:11px 18px 9px;border:0;background:none;
-  font:400 12px var(--sans);color:var(--focus);cursor:pointer;border-bottom:1px solid var(--linie);
+  display:block;width:100%;text-align:left;padding:11px 19px 9px;border:0;background:none;
+  font:500 12px var(--sans);color:var(--focus);cursor:pointer;border-bottom:1px solid var(--linie);
 }
 .pop-inapoi:hover{text-decoration:underline}
 
 /* ---------- stări ---------- */
 #stare{
   position:absolute;z-index:1000;left:50%;top:16px;transform:translateX(-50%);
-  background:var(--panou);padding:10px 18px;font-size:13px;
-  box-shadow:0 3px 16px rgba(20,28,24,.18);max-width:min(540px,90vw);
-  border-left:2px solid var(--cerneala);
+  background:var(--panou);padding:11px 19px;border-radius:8px;
+  font:400 13px var(--sans);box-shadow:0 4px 20px rgba(34,40,43,.2);
+  max-width:min(540px,90vw);border-left:3px solid var(--brand);
 }
-#stare.eroare{border-left-color:var(--material)}
-#stare code{background:var(--hartie);padding:1px 5px;font-size:12px;font-family:ui-monospace,monospace}
+#stare.eroare{border-left-color:var(--teracota)}
+#stare code{background:var(--hartie);padding:2px 6px;border-radius:3px;font-size:12px;font-family:ui-monospace,monospace}
 #stare.ascuns{display:none}
 
 /* ==========================================================================
-   Calendarul festivalurilor
+   Calendarul
    ========================================================================== */
 
-#continut{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--hartie)}
+#continut{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--hartie);position:relative}
 
 #luni{
-  display:flex;flex-wrap:wrap;gap:4px;padding:18px 26px;flex:none;
+  display:flex;flex-wrap:wrap;gap:4px;padding:16px 26px;flex:none;
   border-bottom:1px solid var(--linie);background:var(--panou);
 }
 .luna{
-  padding:8px 15px;border:0;background:none;color:var(--cerneala-2);
-  font:500 16px/1.2 var(--serif);cursor:pointer;border-radius:2px;
+  padding:8px 16px;border:0;background:none;color:var(--cerneala-2);
+  font:500 15px/1.2 var(--sans);cursor:pointer;border-radius:999px;
+  transition:background .14s ease,color .14s ease;
 }
 .luna:hover:not(:disabled){background:var(--hartie);color:var(--cerneala)}
-.luna[aria-pressed="true"]{background:var(--selectie);color:#fff}
-.luna:disabled{opacity:.28;cursor:default}
-.luna .cnt{font:400 11.5px var(--sans);opacity:.6;margin-left:6px;
-           font-variant-numeric:tabular-nums;vertical-align:2px}
+.luna[aria-pressed="true"]{background:var(--selectie);color:#fff;font-weight:600}
+.luna:disabled{opacity:.3;cursor:default}
+.luna .cnt{font:400 11.5px var(--sans);opacity:.62;margin-left:6px;
+           font-variant-numeric:tabular-nums;vertical-align:1px}
 .luna.recurenta{margin-left:auto}
 
 .comutator{flex:1;text-align:center}
-.comutator[aria-pressed="true"]{background:var(--selectie);border-color:var(--selectie);color:#fff}
+.comutator[aria-pressed="true"]{background:var(--selectie);border-color:var(--selectie);color:#fff;font-weight:600}
 
 #lista-festivaluri{flex:1;overflow-y:auto;padding:8px 26px 40px;min-height:0}
 
@@ -239,35 +312,25 @@ input[type=checkbox]{accent-color:var(--cerneala);width:13px;height:13px;cursor:
 .grup-luna:first-child{margin-top:14px}
 .grup-luna > h2{
   font-size:21px;font-weight:600;color:var(--cerneala);
-  padding-bottom:8px;border-bottom:1px solid var(--linie-tare);margin-bottom:6px;
+  padding-bottom:8px;border-bottom:1px solid var(--linie-tare);margin-bottom:8px;
   display:flex;justify-content:space-between;align-items:baseline;
 }
 .grup-luna > h2 .numar{font:400 12px var(--sans);color:var(--cerneala-3)}
 
 .festival{
-  background:var(--c-fond,var(--panou));
-  border:1px solid transparent;border-bottom:1px solid var(--linie);
+  background:var(--c-fond,var(--panou));border:1px solid var(--linie);
+  border-radius:var(--rotunjire);margin-bottom:8px;
   transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
 }
-.festival:hover{
-  transform:translateY(-2px);
-  box-shadow:0 4px 14px rgba(20,28,24,.11);
-  border-color:var(--linie);
-}
-.festival.deschis{border-color:var(--linie-tare);box-shadow:0 4px 14px rgba(20,28,24,.09)}
+.festival:hover{transform:translateY(-2px);box-shadow:var(--umbra);border-color:var(--linie-tare)}
+.festival.deschis{border-color:var(--linie-tare);box-shadow:var(--umbra)}
 
 .festival-cap{
   width:100%;display:flex;align-items:center;gap:12px;text-align:left;
-  padding:13px 16px;border:0;background:none;cursor:pointer;font:inherit;
+  padding:14px 17px;border:0;background:none;cursor:pointer;font:inherit;
 }
-.festival-cap .titlu{
-  flex:1;font-family:var(--serif);font-size:17px;font-weight:600;
-  color:var(--c);line-height:1.3;
-}
-.festival-cap .cand{
-  font-size:13px;color:var(--cerneala-2);white-space:nowrap;
-  font-variant-numeric:tabular-nums;
-}
+.festival-cap .titlu{flex:1;font:600 16.5px/1.3 var(--sans);color:var(--c);letter-spacing:-.012em}
+.festival-cap .cand{font:400 13px var(--sans);color:var(--cerneala-2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .festival-cap .sageata{
   width:9px;height:9px;border-right:1.5px solid var(--c);
   border-bottom:1.5px solid var(--c);opacity:.75;transform:rotate(45deg) translate(-2px,-2px);
@@ -275,9 +338,9 @@ input[type=checkbox]{accent-color:var(--cerneala);width:13px;height:13px;cursor:
 }
 .festival.deschis .sageata{transform:rotate(-135deg) translate(-2px,-2px)}
 
-.festival-detalii{padding:0 16px 15px}
+.festival-detalii{padding:0 17px 16px}
 .festival-detalii dl{
-  margin:0;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;
+  margin:0;font:400 13px var(--sans);display:grid;grid-template-columns:auto 1fr;gap:5px 14px;
   padding-top:12px;border-top:1px solid var(--linie);
 }
 .festival-detalii dt{color:var(--cerneala-3)}
@@ -285,27 +348,39 @@ input[type=checkbox]{accent-color:var(--cerneala);width:13px;height:13px;cursor:
 .festival-detalii a{color:var(--focus)}
 .festival[hidden]{display:none}
 
-.gol{padding:46px 14px;text-align:center;color:var(--cerneala-3);font-size:13.5px}
+.gol{padding:46px 14px;text-align:center;color:var(--cerneala-3);font-size:14px}
 
-/* ---------- pagina de date ---------- */
+/* ==========================================================================
+   Pagini de conținut
+   ========================================================================== */
+
 body.pagina-text{height:auto;min-height:100%}
-nav.navigare-text{
-  position:sticky;top:0;z-index:10;background:var(--panou);
-  padding:0 26px;border-bottom:1px solid var(--linie);
-}
-.pagina-lata{max-width:76ch}
-.pagina .intro{font-size:17px;color:var(--cerneala-2);margin-bottom:34px}
 
-.set-date{
-  background:var(--panou);border:1px solid var(--linie);
-  padding:22px 24px 20px;margin:0 0 18px;
+.pagina{
+  max-width:var(--lat-continut);margin:0 auto;width:100%;
+  padding:40px 28px 72px;flex:1;
 }
-.set-date h2{font-size:21px;margin:0 0 7px}
-.set-date > p{margin:0 0 16px;font-size:14.5px;color:var(--cerneala-2)}
+
+.pagina h2{font:600 22px/1.25 var(--sans);margin:40px 0 10px;max-width:72ch}
+.pagina p,.pagina li{color:var(--cerneala-2);font-size:16px;line-height:1.68;max-width:72ch}
+.pagina li{margin-bottom:5px}
+.pagina a{color:var(--focus)}
+.pagina > footer{
+  margin-top:48px;padding-top:20px;border-top:1px solid var(--linie);
+  font:400 13.5px var(--sans);color:var(--cerneala-3);
+}
+
+/* carduri de set de date */
+.set-date{
+  background:var(--panou);border:1px solid var(--linie);border-radius:var(--rotunjire);
+  padding:24px 26px 22px;margin:0 0 18px;box-shadow:var(--umbra);
+}
+.set-date h2{font-size:22px;margin:0 0 8px}
+.set-date > p{margin:0 0 18px;font-size:15.5px;color:var(--cerneala-2);max-width:74ch}
 
 .set-date .meta{
-  margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;
-  font-size:13px;padding-bottom:16px;border-bottom:1px solid var(--linie);
+  margin:0 0 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;
+  font:400 13.5px var(--sans);padding-bottom:18px;border-bottom:1px solid var(--linie);
 }
 .set-date .meta dt{color:var(--cerneala-3)}
 .set-date .meta dd{margin:0;color:var(--cerneala-2)}
@@ -313,80 +388,71 @@ nav.navigare-text{
 .fisiere{display:grid;gap:8px}
 .fisier{
   display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:14px;
-  padding:11px 14px;border:1px solid var(--linie-tare);text-decoration:none;
-  color:var(--cerneala);transition:border-color .13s ease, background .13s ease;
+  padding:13px 17px;border:1px solid var(--linie-tare);border-radius:8px;
+  text-decoration:none;color:var(--cerneala);
+  transition:border-color .14s ease, background .14s ease, box-shadow .14s ease;
 }
-.fisier:hover{border-color:var(--cerneala);background:var(--hartie)}
-.fisier .format{font:600 14.5px var(--serif)}
-.fisier .despre{font-size:12.5px;color:var(--cerneala-3)}
-.fisier .marime{
-  font-size:12.5px;color:var(--cerneala-2);font-variant-numeric:tabular-nums;white-space:nowrap;
-}
+.fisier:hover{border-color:var(--brand);background:var(--brand-pal);box-shadow:var(--umbra)}
+.fisier .format{font:600 15px var(--sans);color:var(--brand)}
+.fisier .despre{font:400 13px var(--sans);color:var(--cerneala-3)}
+.fisier .marime{font:400 13px var(--sans);color:var(--cerneala-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fisier.lipsa{
   border-style:dashed;border-color:var(--linie);color:var(--cerneala-3);
-  cursor:default;pointer-events:none;
+  cursor:default;pointer-events:none;background:none;
 }
-.fisier.lipsa .format{font-weight:500}
+.fisier.lipsa .format{font-weight:500;color:var(--cerneala-3)}
 
 .citare{
-  margin:16px 0 0;padding-top:14px;border-top:1px solid var(--linie);
-  font-size:12.5px;color:var(--cerneala-2);line-height:1.5;
+  margin:18px 0 0;padding-top:15px;border-top:1px solid var(--linie);
+  font:400 13.5px/1.55 var(--sans);color:var(--cerneala-2);
 }
-.citare span{display:block;color:var(--cerneala-3);margin-bottom:3px}
+.citare span{display:block;color:var(--cerneala-3);margin-bottom:4px}
+
+/* ==========================================================================
+   Ecran îngust
+   ========================================================================== */
 
 @media (max-width:860px){
-  nav.navigare-text{padding:0 16px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
-  nav.navigare-text::-webkit-scrollbar{display:none}
-  nav.navigare-text a{white-space:nowrap}
-  .set-date{padding:16px 16px 15px;margin-left:-4px;margin-right:-4px}
-  .fisier{grid-template-columns:auto auto;gap:4px 12px}
-  .fisier .despre{grid-column:1 / -1;order:3}
-}
+  /* antetul se strânge: emblema și meniul pe un singur rând */
+  .site-cap-bara{padding:0 14px;min-height:50px;gap:12px}
+  .marca{gap:9px;padding:7px 0}
+  .marca .emblema{width:26px;height:26px}
+  .marca .nume{font-size:13px;white-space:nowrap}
+  .marca .loc{display:none}
+  .meniu{gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .meniu::-webkit-scrollbar{display:none}
+  .meniu a{padding:6px 11px;font-size:13px}
 
-/* ---------- pagini de text ---------- */
-.pagina{max-width:64ch;margin:0 auto;padding:60px 26px 90px}
-.pagina h1{font-size:32px;margin-bottom:12px;line-height:1.14}
-.pagina h2{font-size:19px;margin:36px 0 9px}
-.pagina p,.pagina li{color:var(--cerneala-2);font-size:15px;line-height:1.65}
-.pagina a{color:var(--focus)}
-.pagina .inapoi{display:inline-block;margin-bottom:30px;font-size:13.5px;color:var(--focus);text-decoration:none}
-.pagina .inapoi:hover{text-decoration:underline}
-.pagina footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--linie);font-size:13px;color:var(--cerneala-3)}
+  .site-cap-titlu{padding:2px 16px 24px}
+  .site-cap-titlu h1{font-size:28px}
+  .firul{margin-bottom:11px;font-size:12.5px}
+  .banda-pal .in{padding:16px;font-size:15px}
+  .site-subsol .in{padding:26px 16px 30px;gap:20px 32px}
 
-@media (max-width:860px){
-  /* Pe telefon conținutul ocupă tot ecranul. Bara laterală devine o bandă
-     subțire sus, cu titlu, meniu și un buton care deschide filtrele peste tot. */
-  #aplicatie{display:flex;flex-direction:column;height:100%;height:100dvh}
+  /* aplicațiile: conținutul ocupă tot ce rămâne, filtrele se deschid peste el */
+  #aplicatie{display:flex;flex-direction:column}
   #harta,#continut{flex:1;min-height:0;order:1}
 
   #bara{
     order:0;flex:none;max-height:none;min-height:0;
     border-right:0;border-bottom:1px solid var(--linie-tare);
   }
-  #antet{display:flex;align-items:center;gap:12px;padding:10px 14px 4px}
-  #antet h1{font-size:16.5px;flex:1;line-height:1.2}
+  #antet{display:flex;align-items:center;gap:12px;padding:8px 14px}
+  #antet h1{font-size:15.5px;flex:1;line-height:1.25}
   #antet p{display:none}
-
-  nav.navigare{
-    padding:0 14px;gap:0 16px;flex-wrap:nowrap;overflow-x:auto;
-    scrollbar-width:none;border-bottom:0;
-  }
-  nav.navigare::-webkit-scrollbar{display:none}
-  nav.navigare a{padding:6px 0 8px;font-size:13px;white-space:nowrap}
 
   #unelte,#filtre,#subsol,.legenda-panou{display:none}
 
   #buton-filtre{
     display:inline-flex;align-items:center;gap:7px;flex:none;
-    padding:7px 12px;border:1px solid var(--linie-tare);background:var(--panou);
-    font:500 13px var(--sans);color:var(--cerneala);cursor:pointer;
+    padding:7px 14px;border:1px solid var(--linie-tare);border-radius:999px;
+    background:var(--panou);font:500 13px var(--sans);color:var(--cerneala);cursor:pointer;
   }
   #buton-filtre .contor{
     min-width:18px;height:18px;padding:0 5px;border-radius:9px;
-    background:var(--cerneala);color:#fff;font-size:11px;line-height:18px;text-align:center;
+    background:var(--brand);color:#fff;font-size:11px;line-height:18px;text-align:center;
   }
 
-  /* panoul deschis acoperă ecranul și se derulează în întregime */
   #bara.deschis{
     position:fixed;inset:0;z-index:2000;overflow-y:auto;
     border-bottom:0;padding-bottom:84px;-webkit-overflow-scrolling:touch;
@@ -394,12 +460,12 @@ nav.navigare-text{
   #bara.deschis #unelte{display:grid}
   #bara.deschis #filtre{display:block;flex:none;overflow:visible}
   #bara.deschis #subsol{display:flex}
-  #bara.deschis #buton-filtre{background:var(--cerneala);color:#fff;border-color:var(--cerneala)}
+  #bara.deschis #buton-filtre{background:var(--brand);color:#fff;border-color:var(--brand)}
   #bara.deschis #inchide-filtre{
     display:block;position:fixed;left:14px;right:14px;
     bottom:calc(14px + env(safe-area-inset-bottom));z-index:2001;
-    padding:14px;border:0;background:var(--cerneala);color:#fff;
-    font:500 15px var(--sans);cursor:pointer;box-shadow:0 4px 16px rgba(20,28,24,.25);
+    padding:14px;border:0;border-radius:999px;background:var(--brand);color:#fff;
+    font:600 15px var(--sans);cursor:pointer;box-shadow:0 4px 16px rgba(34,40,43,.25);
   }
   body.panou-deschis{overflow:hidden}
 
@@ -410,19 +476,23 @@ nav.navigare-text{
   .leaflet-popup-content{width:252px!important}
   #inapoi-judet{left:10px;top:10px}
 
-  /* calendarul 2: benzile de luni se derulează pe orizontală, nu pe trei rânduri */
   #luni{flex-wrap:nowrap;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
   #luni::-webkit-scrollbar{display:none}
-  .luna{flex:none;padding:7px 12px;font-size:15px}
+  .luna{flex:none;padding:7px 13px;font-size:14.5px}
   #lista-festivaluri{padding:6px 14px 30px}
-  .festival-cap{padding:12px 12px}
+  .festival-cap{padding:13px 13px}
   .festival-cap .titlu{font-size:15.5px}
-  .festival-detalii{padding:0 12px 14px}
+  .festival-detalii{padding:0 13px 14px}
   .grup-luna > h2{font-size:18px}
 
-  .pagina{padding:38px 20px 64px}
+  .pagina{padding:28px 16px 52px}
+  .pagina h2{font-size:19px;margin-top:30px}
+  .pagina p,.pagina li{font-size:15.5px}
+  .set-date{padding:18px 17px 17px}
+  .fisier{grid-template-columns:auto auto;gap:4px 12px}
+  .fisier .despre{grid-column:1 / -1;order:3}
 }
-}
+
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   .festival:hover{transform:none}

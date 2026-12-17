@@ -20,12 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F2F3F0">
+<meta name="theme-color" content="#3E5A66">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap">
-<link rel="stylesheet" href="stil.css?v=12">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="stil.css?v=13">
 
 <style>
 /* Stilurile specifice acestui calendar. Stau aici ca să nu intre în
@@ -42,9 +42,9 @@
 }
 .sezon:last-child{border-right:0}
 .sezon:hover{background:var(--hartie);color:var(--cerneala)}
-.sezon[aria-pressed="true"]{color:var(--cerneala);border-bottom-color:var(--cerneala);background:var(--hartie)}
-.sezon b{display:block;font:600 19px/1.2 var(--serif)}
-.sezon span{display:block;font-size:12px;color:var(--cerneala-3);margin-top:3px}
+.sezon[aria-pressed="true"]{color:var(--brand);border-bottom-color:var(--brand);background:var(--hartie)}
+.sezon b{display:block;font:600 19px/1.2 var(--sans);letter-spacing:-.015em}
+.sezon span{display:block;font:400 12px var(--sans);color:var(--cerneala-3);margin-top:3px}
 .sezon .cnt{font-variant-numeric:tabular-nums}
 
 #randuri{flex:1;overflow-y:auto;padding:4px 28px 40px;min-height:0}
@@ -58,11 +58,11 @@
 .rand-luna.nedatat h2{font-size:17px;font-style:italic;color:var(--cerneala-2)}
 
 .cercuri{display:flex;flex-wrap:wrap;align-items:center;gap:9px 10px}
-.cercuri .gol-luna{font-size:13px;color:var(--cerneala-3);font-style:italic}
+.cercuri .gol-luna{font:400 13px var(--serif);color:var(--cerneala-3);font-style:italic}
 
 .cerc{
   flex:none;border-radius:50%;padding:0;cursor:pointer;
-  background:var(--c);border:1.5px solid rgba(20,28,24,.28);
+  background:var(--c);border:1.5px solid rgba(34,40,43,.26);
   display:flex;align-items:center;justify-content:center;overflow:hidden;
   transition:transform .12s ease, box-shadow .12s ease;
 }
@@ -73,8 +73,8 @@
 }
 .cerc.m3 span{font:500 8px/1.12 var(--sans);-webkit-line-clamp:3;padding:0 6px}
 .cerc.m4 span{font:500 9.5px/1.15 var(--sans);-webkit-line-clamp:4;padding:0 9px}
-.cerc:hover,.cerc:focus-visible{transform:scale(1.14);box-shadow:0 3px 10px rgba(20,28,24,.25);z-index:2}
-.cerc.ales{outline:2px solid var(--cerneala);outline-offset:2px}
+.cerc:hover,.cerc:focus-visible{transform:scale(1.14);box-shadow:0 3px 12px rgba(34,40,43,.25);z-index:2}
+.cerc.ales{outline:2px solid var(--brand);outline-offset:2px}
 .cerc.m1{width:16px;height:16px}
 .cerc.m2{width:26px;height:26px}
 .cerc.m3{width:48px;height:48px}
@@ -86,10 +86,10 @@
 .legenda{
   position:absolute;right:18px;bottom:18px;z-index:5;
   background:var(--panou);border:1px solid var(--linie-tare);
-  box-shadow:0 3px 14px rgba(20,28,24,.12);padding:11px 16px 12px;
+  box-shadow:var(--umbra);padding:11px 16px 12px;border-radius:10px;
 }
 .legenda summary{
-  font:600 13.5px/1.2 var(--serif);margin-bottom:9px;cursor:pointer;
+  font:600 13.5px/1.2 var(--sans);margin-bottom:9px;cursor:pointer;
   list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
 .legenda summary::-webkit-details-marker{display:none}
@@ -101,11 +101,11 @@
 .legenda:not([open]) summary::after{transform:rotate(45deg);margin-top:-3px}
 .legenda-cercuri{display:flex;align-items:flex-end;gap:16px}
 .legenda-rand{display:flex;flex-direction:column;align-items:center;gap:6px;
-              font-size:11px;color:var(--cerneala-2);white-space:nowrap}
+              font:400 11px var(--sans);color:var(--cerneala-2);white-space:nowrap}
 .legenda-rand i{
-  display:block;border-radius:50%;background:#C9CEC6;border:1.5px solid rgba(20,28,24,.28);
+  display:block;border-radius:50%;background:#CBC7BF;border:1.5px solid rgba(34,40,43,.26);
 }
-.legenda-rand i.necunoscut{background:none;border:2px dashed #9AA39D}
+.legenda-rand i.necunoscut{background:none;border:2px dashed #A49E94}
 
 /* loc liber sub ultimul rând, ca să poată fi derulat de sub legendă */
 #randuri{padding-bottom:150px!important}
@@ -114,14 +114,14 @@
 .cap-filtru{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0}
 .toate-niciuna{
   border:0;background:none;padding:0;cursor:pointer;
-  font:400 12px var(--sans);color:var(--focus);white-space:nowrap;
+  font:500 12px var(--sans);color:var(--focus);white-space:nowrap;
 }
 .toate-niciuna:hover{text-decoration:underline}
 
 /* eticheta de la hover */
 #eticheta{
-  position:fixed;z-index:1200;pointer-events:none;background:var(--cerneala);color:#fff;
-  font:500 12.5px/1.3 var(--sans);padding:6px 10px;max-width:280px;
+  position:fixed;z-index:1200;pointer-events:none;background:var(--brand-adanc);color:#fff;
+  font:500 12.5px/1.3 var(--sans);padding:7px 11px;border-radius:6px;max-width:280px;
   transform:translate(-50%,calc(-100% - 10px));white-space:normal;
 }
 #eticheta[hidden]{display:none}
@@ -129,15 +129,15 @@
 /* fișa de detalii */
 #fisa{
   position:fixed;z-index:1300;width:340px;max-width:calc(100vw - 24px);
-  background:var(--panou);box-shadow:0 10px 36px rgba(20,28,24,.24);
-  border:1px solid var(--linie-tare);
+  background:var(--panou);box-shadow:0 12px 40px rgba(34,40,43,.24);
+  border:1px solid var(--linie-tare);border-radius:10px;overflow:hidden;
 }
 #fisa[hidden]{display:none}
 #fisa .cap{padding:16px 44px 12px 18px;border-bottom:1px solid var(--linie);background:var(--c-fond)}
-#fisa .cap small{display:block;font-size:11.5px;color:var(--cerneala-2);margin-bottom:5px}
+#fisa .cap small{display:block;font:500 11.5px var(--sans);color:var(--cerneala-2);margin-bottom:5px}
 #fisa .cap h3{font-size:19px;line-height:1.25;color:var(--c)}
 #fisa .corp{padding:12px 18px 16px;max-height:52vh;overflow-y:auto}
-#fisa dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+#fisa dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:400 13px var(--sans)}
 #fisa dt{color:var(--cerneala-3)}
 #fisa dd{margin:0;color:var(--cerneala)}
 #fisa a{color:var(--focus);word-break:break-word}
@@ -186,6 +186,25 @@
 
 <a class="sari-la-continut" href="#randuri">Sari la calendar</a>
 
+<header class="site-cap">
+  <div class="site-cap-bara">
+    <a class="marca" href="index.html">
+      <svg class="emblema" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.6" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><path d="M20 6 L22.9 17.1 L34 20 L22.9 22.9 L20 34 L17.1 22.9 L6 20 L17.1 17.1 Z" fill="currentColor"/></svg>
+      <span>
+        <span class="nume">Atlasul patrimoniului</span>
+        <span class="loc">Județul Iași</span>
+      </span>
+    </a>
+    <nav class="meniu" aria-label="Secțiuni">
+      <a href="index.html">Hartă</a>
+      <a href="evenimente.html" aria-current="page">Calendar</a>
+      <a href="cazare.html">Cazare</a>
+      <a href="date.html">Date</a>
+      <a href="despre.html">Despre</a>
+    </nav>
+  </div>
+</header>
+
 <div id="aplicatie">
   <aside id="bara">
     <header id="antet">
@@ -196,13 +215,6 @@
       </button>
     </header>
 
-    <nav class="navigare" aria-label="Secțiuni">
-      <a href="index.html">Hartă</a>
-      <a href="evenimente.html" aria-current="page">Calendar</a>
-      <a href="cazare.html">Cazare</a>
-      <a href="date.html">Date</a>
-      <a href="despre.html">Despre</a>
-    </nav>
 
     <div id="unelte">
       <input id="cautare" type="search" placeholder="Caută după nume, localitate, organizator" autocomplete="off" aria-label="Caută un eveniment">
@@ -246,8 +258,8 @@
 <div id="stare" role="status">Se încarcă datele…</div>
 
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-<script src="config.js?v=12"></script>
-<script src="mobil.js?v=12" defer></script>
+<script src="config.js?v=13"></script>
+<script src="mobil.js?v=13" defer></script>
 <script>
 
 /* ==========================================================================

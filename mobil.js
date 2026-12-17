@@ -43,3 +43,14 @@
   if (numar) new MutationObserver(actualizeazaEtichete)
                .observe(numar, { childList:true, characterData:true, subtree:true });
 })();
+
+/* Pe ecran îngust meniul se derulează orizontal: aducem în câmp vizual
+   pagina curentă, ca utilizatorul să vadă unde se află. */
+(function(){
+  const meniu = document.querySelector('.meniu');
+  const activ = meniu && meniu.querySelector('[aria-current="page"]');
+  if (!activ) return;
+  const vizibil = activ.offsetLeft >= meniu.scrollLeft &&
+                  activ.offsetLeft + activ.offsetWidth <= meniu.scrollLeft + meniu.clientWidth;
+  if (!vizibil) meniu.scrollLeft = activ.offsetLeft - 12;
+})();

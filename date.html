@@ -20,12 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F2F3F0">
+<meta name="theme-color" content="#3E5A66">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap">
-<link rel="stylesheet" href="stil.css?v=12">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="stil.css?v=13">
 
 <script type="application/ld+json">
 {
@@ -41,19 +41,39 @@
 </head>
 <body class="pagina-text">
 
-<nav class="navigare navigare-text" aria-label="Secțiuni">
-  <a href="index.html">Hartă</a>
-  <a href="evenimente.html">Calendar</a>
-  <a href="cazare.html">Cazare</a>
-  <a href="date.html" aria-current="page">Date</a>
-  <a href="despre.html">Despre</a>
-</nav>
+<header class="site-cap">
+  <div class="site-cap-bara">
+    <a class="marca" href="index.html">
+      <svg class="emblema" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.6" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><path d="M20 6 L22.9 17.1 L34 20 L22.9 22.9 L20 34 L17.1 22.9 L6 20 L17.1 17.1 Z" fill="currentColor"/></svg>
+      <span>
+        <span class="nume">Atlasul patrimoniului</span>
+        <span class="loc">Județul Iași</span>
+      </span>
+    </a>
+    <nav class="meniu" aria-label="Secțiuni">
+      <a href="index.html">Hartă</a>
+      <a href="evenimente.html">Calendar</a>
+      <a href="cazare.html">Cazare</a>
+      <a href="date.html" aria-current="page">Date</a>
+      <a href="despre.html">Despre</a>
+    </nav>
+  </div>
+  <div class="site-cap-titlu">
+    <nav class="firul" aria-label="Firul Ariadnei">
+      <a href="index.html">Acasă</a><span class="sep" aria-hidden="true">›</span><span>Date spațiale</span>
+    </nav>
+    <h1>Date spațiale</h1>
+  </div>
+</header>
 
-<article class="pagina pagina-lata">
+<div class="banda-pal">
+  <div class="in">
+    <p>Seturile de date realizate în cadrul strategiei de turism a județului Iași,
+       pregătite pentru a fi deschise direct în QGIS, ArcGIS, R sau Python.</p>
+  </div>
+</div>
 
-  <h1>Date spațiale</h1>
-  <p class="intro">Seturile de date realizate în cadrul strategiei de turism a județului Iași,
-     pregătite pentru a fi deschise direct în QGIS, ArcGIS, R sau Python.</p>
+<main class="pagina" id="continut-pagina">
 
   <div id="catalog"></div>
 
@@ -83,11 +103,29 @@
      echipei strategiei, menționând denumirea obiectivului și sursa informației corecte.
      Datele sunt în curs de completare și fiecare corectură ajută.</p>
 
-  <footer>
-    <p>Realizat pentru strategia de turism a județului Iași.
-       <a href="despre.html">Despre proiect și contact</a>.</p>
-  </footer>
-</article>
+</main>
+
+<footer class="site-subsol">
+  <div class="in">
+    <section>
+      <h2>Secțiuni</h2>
+      <ul>
+        <li><a href="index.html">Harta patrimoniului</a></li>
+        <li><a href="evenimente.html">Calendarul evenimentelor</a></li>
+        <li><a href="cazare.html">Structuri de cazare</a></li>
+        <li><a href="date.html">Date spațiale</a></li>
+        <li><a href="despre.html">Despre proiect</a></li>
+      </ul>
+    </section>
+    <section class="nota">
+      <h2>Atlasul patrimoniului județului Iași</h2>
+      <p>Instrument de lucru realizat pentru Strategia de Dezvoltare și Marketing
+         Turistic a Județului Iași 2027–2036. Conținutul este în curs de completare
+         și verificare.</p>
+    </section>
+  </div>
+</footer>
+
 
 <script>
 /* ==========================================================================
@@ -209,5 +247,6 @@ async function verifica(){
 deseneaza();
 verifica();
 </script>
+<script src="mobil.js?v=13" defer></script>
 </body>
 </html>

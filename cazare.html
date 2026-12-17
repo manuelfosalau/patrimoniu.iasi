@@ -19,13 +19,14 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F2F3F0">
+<meta name="theme-color" content="#3E5A66">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+<link rel="stylesheet" href="stil.css?v=13">
 <style>
 :root{
   color-scheme: light;
@@ -147,43 +148,41 @@ body.imagery .leaflet-control-attribution a{color:#fff!important}
 </style>
 
 <style>
-/* Armonizare cu restul platformei: aceeași paletă, aceleași fonturi.
-   Nu rescriem structura paginii, doar valorile pe care se sprijină. */
+/* Armonizare cu restul platformei: aceeași paletă și aceleași fonturi ca
+   în documentul strategiei. Structura panourilor rămâne neatinsă. */
 :root{
-  --surface-0:#F2F3F0; --surface-1:#FFFFFF; --surface-2:#EAECE7;
-  --ink-1:#1B2320; --ink-2:#4A544F; --ink-3:#7C8781;
-  --line:#DCDFD9;
+  --surface-0:#F4F2EE; --surface-1:#FFFFFF; --surface-2:#EDEAE4;
+  --ink-1:#22282B; --ink-2:#4E575B; --ink-3:#828C90;
+  --line:#E3DFD8;
   --s1:#8A1C32;   /* hoteluri și moteluri */
   --s2:#2F9E4F;   /* pensiuni, hosteluri, vile, camping */
   --s3:#1F6FB2;   /* camere și apartamente de închiriat */
   --ring:#FFFFFF;
-  --shadow:0 1px 2px rgba(20,28,24,.06),0 6px 20px rgba(20,28,24,.10);
-  --serif:"Spectral",Georgia,"Times New Roman",serif;
-  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 1px 2px rgba(34,40,43,.05),0 6px 18px rgba(34,40,43,.09);
+  --brand:#3E5A66;
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --sans:"Libre Franklin",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
-body{font-family:var(--sans)}
-.panel{border-radius:3px}
-#head h1{font:600 16px/1.22 var(--serif);letter-spacing:0}
-.kpi .v{font-family:var(--serif)}
-:focus-visible{outline:2px solid #2B6B6F;outline-offset:2px}
+html,body{height:100%}
+body{margin:0;font-family:var(--sans);display:flex;flex-direction:column}
 
-/* meniul platformei, în panoul din stânga sus */
-#head nav{display:flex;flex-wrap:wrap;gap:0 16px;margin:9px -2px 0;padding-top:8px;border-top:1px solid var(--line)}
-#head nav a{
-  padding:2px 0;text-decoration:none;font-size:12.5px;color:var(--ink-3);
-  border-bottom:2px solid transparent;
-}
-#head nav a:hover{color:var(--ink-1)}
-#head nav a[aria-current="page"]{color:var(--ink-1);border-bottom-color:var(--ink-1);font-weight:500}
+/* scena ține harta și panourile ei sub antetul sitului */
+#scena{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0}
+
+.panel{border-radius:10px}
+#head h1{font:600 16px/1.24 var(--sans);letter-spacing:-.015em}
+#head p,#head .src{font-family:var(--sans)}
+.kpi .v{font-family:var(--sans)}
+.sec h2{font-family:var(--sans)}
+.row .lbl,.row .num,table.tbl{font-family:var(--sans)}
+:focus-visible{outline:2px solid #4C6C7A;outline-offset:2px}
 
 @media (max-width:880px){
-  /* Antetul ocupă lățimea ecranului, deci comutatorul de fundal nu mai poate
-     sta în dreapta sus: îl mutăm deasupra panoului de jos. */
   #head{left:8px;right:8px;top:8px;max-width:none;padding:10px 12px}
   #head h1{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #head p{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #head .src{display:none}
-  #head nav{margin-top:7px;gap:0 14px;font-size:12px}
 
   #toggle{top:auto;bottom:calc(52vh + 10px);left:10px;right:auto}
   #sideHost{max-height:52vh;padding-bottom:env(safe-area-inset-bottom)}
@@ -191,19 +190,32 @@ body{font-family:var(--sans)}
 </style>
 </head>
 <body>
+<header class="site-cap">
+  <div class="site-cap-bara">
+    <a class="marca" href="index.html">
+      <svg class="emblema" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.6" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><path d="M20 6 L22.9 17.1 L34 20 L22.9 22.9 L20 34 L17.1 22.9 L6 20 L17.1 17.1 Z" fill="currentColor"/></svg>
+      <span>
+        <span class="nume">Atlasul patrimoniului</span>
+        <span class="loc">Județul Iași</span>
+      </span>
+    </a>
+    <nav class="meniu" aria-label="Secțiuni">
+      <a href="index.html">Hartă</a>
+      <a href="evenimente.html">Calendar</a>
+      <a href="cazare.html" aria-current="page">Cazare</a>
+      <a href="date.html">Date</a>
+      <a href="despre.html">Despre</a>
+    </nav>
+  </div>
+</header>
+
+<div id="scena">
 <div id="map"></div>
 
 <div id="head" class="panel">
   <h1>Structuri de primire turistice cu funcțiuni de cazare clasificate</h1>
   <p>Județul Iași — mărimea cercului redă numărul de locuri de cazare</p>
   <div class="src">Sursă: listă actualizată la 07.09.2026 · <span id="srcCount"></span></div>
-  <nav aria-label="Secțiuni">
-    <a href="index.html">Hartă</a>
-    <a href="evenimente.html">Calendar</a>
-    <a href="cazare.html" aria-current="page">Cazare</a>
-    <a href="date.html">Date</a>
-    <a href="despre.html">Despre</a>
-  </nav>
 </div>
 
 <div id="sideHost">
@@ -255,6 +267,8 @@ body{font-family:var(--sans)}
     <thead><tr><th>Denumire</th><th>Tip</th><th>Localitate</th><th style="text-align:right">Spații</th><th style="text-align:right">Locuri</th></tr></thead>
     <tbody id="tbody"></tbody>
   </table>
+</div>
+
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -588,5 +602,6 @@ refresh();
 map.fitBounds(L.latLngBounds(F.map(d => [d.lat, d.lon])), { padding: [40, 40], maxZoom: 12 });
 
 </script>
+<script src="mobil.js?v=13" defer></script>
 </body>
 </html>
